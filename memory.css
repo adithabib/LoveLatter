@@ -1,0 +1,803 @@
+/* ===========================================
+   MEMORY PAGE
+=========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Pixelify Sans',sans-serif;
+
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top,#ffbfd8,#ffcfe2,#ffe7f2);
+
+    color:black;
+
+}
+
+
+/* ===========================================
+   FLOATING HEART BACKGROUND
+=========================================== */
+
+.background-hearts{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-1;
+
+}
+
+.background-hearts::before,
+.background-hearts::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:250%;
+
+    height:250%;
+
+    left:-70%;
+
+    top:-70%;
+
+    background-image:
+    radial-gradient(#ff7aa8 3px,transparent 3px);
+
+    background-size:80px 80px;
+
+    opacity:.18;
+
+    animation:moveHeart 40s linear infinite;
+
+}
+
+.background-hearts::after{
+
+    animation-duration:60s;
+
+    opacity:.10;
+
+}
+
+@keyframes moveHeart{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(300px);
+
+    }
+
+}
+
+
+/* ===========================================
+   CONTAINER
+=========================================== */
+
+.container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:60px 20px;
+
+}
+
+
+/* ===========================================
+   TITLE
+=========================================== */
+
+.title{
+
+    text-align:center;
+
+    font-size:48px;
+
+    color:#333;
+
+    text-shadow:
+
+    0 0 10px hotpink,
+
+    0 0 20px deeppink,
+
+    0 0 30px pink;
+
+}
+
+.subtitle{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    color:#555;
+
+    opacity:.9;
+
+}
+
+
+/* ===========================================
+   GALLERY
+=========================================== */
+
+.gallery{
+
+    margin-top:60px;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+}
+
+.photo{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    box-shadow:
+
+    0 0 25px rgba(255,105,180,.45);
+
+    transition:.4s;
+
+}
+
+.photo:hover{
+
+    transform:translateY(-8px) scale(1.04);
+
+}
+
+.photo img{
+
+    width:100%;
+
+    height:320px;
+
+    object-fit:cover;
+
+    display:block;
+
+    transition:.4s;
+
+}
+
+.photo:hover img{
+
+    transform:scale(1.1);
+
+}
+
+.photo span{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:100%;
+
+    padding:14px;
+
+    text-align:center;
+
+    background:rgba(0,0,0,.45);
+
+    backdrop-filter:blur(8px);
+
+    color:white;
+
+    font-size:20px;
+
+}
+
+
+/* ===========================================
+   MESSAGE
+=========================================== */
+
+.message{
+
+    margin-top:60px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+
+    0 0 25px rgba(255,105,180,.3);
+
+}
+
+.message h2{
+
+    font-size:45px;
+
+}
+
+.message p{
+
+    margin-top:20px;
+
+    line-height:2;
+
+    font-size:22px;
+
+    color:#555;
+
+}
+
+
+/* ===========================================
+   BUTTON
+=========================================== */
+
+.letter-button{
+
+    display:block;
+
+    margin:60px auto;
+
+    padding:18px 55px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:linear-gradient(45deg,#ff5d8f,#ff89b4);
+
+    color:white;
+
+    font-size:24px;
+
+    transition:.3s;
+
+    box-shadow:
+
+    0 0 20px hotpink;
+
+}
+
+.letter-button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+
+    0 0 35px deeppink;
+
+}
+
+
+/* ===========================================
+   POPUP
+=========================================== */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    visibility:hidden;
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+.popup.show{
+
+    visibility:visible;
+
+    opacity:1;
+
+}
+
+.popup-bg{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(8px);
+
+}
+
+/* ===========================================
+   ENVELOPE
+=========================================== */
+
+.envelope-area{
+
+    position:relative;
+
+    width:420px;
+
+    height:320px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.envelope{
+
+    position:relative;
+
+    width:360px;
+
+    height:230px;
+
+    overflow:visible;
+
+    transform:translateY(80px) scale(.8);
+
+    transition:1s;
+
+}
+
+.popup.show .envelope{
+
+    transform:translateY(0) scale(1);
+
+}
+
+
+/* badan amplop */
+
+.envelope-back{
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        180deg,
+        #ffd3e2,
+        #ffb8d1
+    );
+
+    border-radius:10px;
+
+    overflow:visible;
+    z-index:2;
+
+    box-shadow:
+
+    0 20px 45px rgba(0,0,0,.25),
+
+    0 0 25px rgba(255,105,180,.4);
+
+}
+
+
+/* sisi kiri */
+
+.envelope-back::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:50%;
+
+    height:100%;
+
+    background:#ffc2d7;
+
+    clip-path:polygon(0 0,100% 50%,0 100%);
+
+}
+
+
+/* sisi kanan */
+
+.envelope-back::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    bottom:0;
+
+    width:50%;
+
+    height:100%;
+
+    background:#ffbdd4;
+
+    clip-path:polygon(100% 0,0 50%,100% 100%);
+
+}
+
+
+/* ===========================================
+   FLAP
+=========================================== */
+
+.flap{
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:120px;
+
+    background:#ff9fc0;
+
+    clip-path:polygon(0 0,100% 0,50% 100%);
+
+    transform-origin:top;
+
+    transition:1s;
+
+    z-index:5;
+
+}
+
+.popup.show .flap{
+
+    transform:rotateX(180deg);
+    z-index:1;
+
+}
+
+
+/* ===========================================
+   LETTER
+=========================================== */
+
+.letter{
+
+    position:absolute;
+
+    left:20px;
+
+    right:20px;
+
+    top:20px;
+
+    height:250px;
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:30px;
+
+    color:#444;
+
+    text-align:center;
+
+    transform:translateY(70px);
+
+    transition:1.2s;
+
+    z-index:20;
+
+    overflow:auto;
+
+    box-shadow:
+
+    0 15px 35px rgba(0,0,0,.18);
+
+}
+
+.popup.show .letter{
+
+    transform:translateY(-180px);
+    z-index:20;
+
+}
+
+
+/* isi surat */
+
+.letter h2{
+
+    color:#ff3b86;
+
+    margin-bottom:20px;
+
+    font-size:28px;
+
+}
+
+.letter p{
+
+    line-height:2;
+
+    font-size:19px;
+
+    color:#555;
+
+}
+
+
+/* tombol close */
+
+#closePopup{
+
+    margin-top:30px;
+
+    padding:14px 45px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff5d8f;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+#closePopup:hover{
+
+    transform:scale(1.08);
+
+    background:#ff2d74;
+
+}
+
+
+/* ===========================================
+   ANIMATION
+=========================================== */
+
+@keyframes popupFade{
+
+    from{
+
+        opacity:0;
+        transform:scale(.8);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+}
+
+.popup.show .envelope{
+
+    animation:popupFade .8s;
+
+}
+
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+
+@media(max-width:900px){
+
+.gallery{
+
+    grid-template-columns:1fr;
+
+}
+
+.title{
+
+    font-size:34px;
+
+}
+
+.subtitle{
+
+    font-size:18px;
+
+}
+
+.message{
+
+    padding:25px;
+
+}
+
+.message p{
+
+    font-size:18px;
+
+}
+
+.envelope{
+
+    width:300px;
+
+    height:200px;
+
+}
+
+.letter{
+
+    padding:20px;
+
+}
+
+.letter p{
+
+    font-size:16px;
+
+}
+
+}
+
+/* Floating Hearts */
+
+.floating-heart{
+
+position:fixed;
+
+bottom:-50px;
+
+z-index:999;
+
+pointer-events:none;
+
+animation:floatHeart linear forwards;
+
+}
+
+@keyframes floatHeart{
+
+0%{
+
+transform:translateY(0) scale(.5);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg) scale(1.5);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/* Heart Burst */
+
+.burst-heart{
+
+position:fixed;
+
+z-index:9999;
+
+pointer-events:none;
+
+animation:burst 1.5s forwards;
+
+}
+
+@keyframes burst{
+
+0%{
+
+transform:translate(-50%,-50%);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translate(var(--x),var(--y));
+
+opacity:0;
+
+}
+
+}
+
+/* Photo Pop */
+
+.photo-pop{
+    animation:photoPop .4s;
+}
+
+@keyframes photoPop{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
